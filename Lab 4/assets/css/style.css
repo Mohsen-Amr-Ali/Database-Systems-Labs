@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css?family=Raleway:400,700');
+
+/* Base reset */
+*, *:before, *:after { box-sizing: border-box; }
+
+html {
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+
+body { 
+  min-height: 100vh;
+  height: 100%;
+  width: 100%;
+  font-family: 'Raleway', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  position: fixed;
+}
+
+/* Container and decorative layers */
+.container {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg,#f7f8fb 0%, #ffffff 100%);
+}
+
+.top, .bottom { position:absolute; width:100%; height:100%; top:0; left:0; pointer-events:none; }
+
+.top:before, .top:after, .bottom:before, .bottom:after {
+  content: '';
+  position: absolute;
+  width: 200vmax;
+  height: 200vmax;
+  top: 50%;
+  left: 50%;
+  margin-top: -100vmax;
+  transform-origin: 0 50%;
+  transition: all 0.5s cubic-bezier(0.445,0.05,0,1);
+  z-index: 1;
+  opacity: 0.65;
+  transition-delay: 0.2s;
+}
+
+.top:before { transform: rotate(45deg); background:#e46569; }
+.top:after  { transform: rotate(135deg); background:#ecaf81; }
+.bottom:before { transform: rotate(-45deg); background:#60b8d4; }
+.bottom:after  { transform: rotate(-135deg); background:#3745b5; }
+
+/* On hover/active nudge the shapes */
+.container:hover .top:before,
+.container:active .top:before,
+.container:hover .top:after,
+.container:active .top:after,
+.container:hover .bottom:before,
+.container:active .bottom:before,
+.container:hover .bottom:after,
+.container:active .bottom:after {
+  margin-left: 200px;
+  transform-origin: -200px 50%;
+  transition-delay: 0s;
+}
+
+/* Center panel */
+.center {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.445,0.05,0,1);
+  transition-delay: 0s;
+  color: #333;
+  z-index: 5;
+}
+
+.container:hover .center,
+.container:active .center { opacity: 1; transition-delay: 0.2s; }
+
+.center input {
+  width: 100%;
+  padding: 15px;
+  margin: 5px 0;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  font-family: inherit;
+}
+
+/* Buttons */
+.center button {
+  display: inline-block;
+  padding: 10px 18px;
+  margin: 8px 4px;
+  border: 2px solid #7b84ce;
+  border-radius: 6px;
+  background: #fff;
+  color: #7b84ce;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.center button:hover { 
+  background: #7b84ce;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px #4656d4;
+}
+
+.center button.secondary { 
+  border-color: #ecaf81;
+  color: #ecaf81;
+  background: #fff;
+}
+
+.center button.secondary:hover {
+  background: #ecaf81;
+  color: #2b2b2b;
+  box-shadow: 0 10px 22px rgba(236,175,129,0.22);
+}
+
+/* When registration mode is active AND hovering, push the colored shapes further apart to create a larger opening */
+.container.register-mode:hover .top:before,
+.container.register-mode:active .top:before,
+.container.register-mode:hover .top:after,
+.container.register-mode:active .top:after,
+.container.register-mode:hover .bottom:before,
+.container.register-mode:active .bottom:before,
+.container.register-mode:hover .bottom:after,
+.container.register-mode:active .bottom:after {
+  margin-left: 280px;
+  transform-origin: -280px 50%;
+  transition: all 0.4s cubic-bezier(0.445,0.05,0,1);
+}
+
+/* Toggle button styled as a hyperlink */
+.center button.toggle-link {
+  display: inline;
+  padding: 0;
+  margin: 4px 0 0 8px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #999;
+  font-weight: 400;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  box-shadow: none;
+  transform: none;
+}
+
+.center button.toggle-link:hover {
+  color: #ecaf81;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+  .center {
+    width: 90%;
+    max-width: 350px;
+    padding: 20px;
+  }
+
+  .center input {
+    padding: 12px;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+
+  .center button {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  /* Disable hover effects on mobile */
+  .top:before, .top:after, .bottom:before, .bottom:after {
+    margin-left: 200px;
+    transform-origin: -200px 50%;
+  }
+
+  .center {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .center {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .center h2 {
+    font-size: 1.5em;
+  }
+}
+

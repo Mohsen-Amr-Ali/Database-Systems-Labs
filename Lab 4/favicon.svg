@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <style>
+      .diamond { opacity: 0.85; }
+    </style>
+  </defs>
+  <!-- Red top-left -->
+  <polygon class="diamond" points="50,10 10,50 50,50" fill="#e46569"/>
+  <!-- Orange top-right -->
+  <polygon class="diamond" points="50,10 50,50 90,50" fill="#ecaf81"/>
+  <!-- Blue bottom-left -->
+  <polygon class="diamond" points="10,50 50,50 50,90" fill="#60b8d4"/>
+  <!-- Purple bottom-right -->
+  <polygon class="diamond" points="50,50 90,50 50,90" fill="#3745b5"/>
+</svg>
